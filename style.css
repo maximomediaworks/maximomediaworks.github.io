@@ -154,3 +154,47 @@ footer p{margin:0 auto .5em}
 @media(max-width:860px) and (max-height:700px) and (orientation:portrait){.tint .pin{gap:10px;padding-top:62px}.tint h2{font-size:27px;margin-bottom:.2em}.tint p{font-size:16px;line-height:1.45}.tint .end{font-size:19px}.tint .sheet{width:min(100%,52svh)}}
 @media(max-height:560px){.tint .pin{padding-top:62px;padding-bottom:10px}.tint .sheet{width:min(100%,calc(100svh - 74px))}.tint h2{font-size:26px}.tint p{font-size:16px;margin-bottom:.5em}.tint .end{font-size:19px}}
 .tint.calm{height:auto}.tint.calm .pin{position:static;height:auto}.tint.calm .end{display:none}
+
+/* Woolly Hollow: the crew out in the town square; pick one and it does something (Dec 27, 2026) */
+.crew{padding-top:20px}
+.crew h2{margin-bottom:.25em}
+.crew .told{font:500 clamp(23px,2vw,34px)/1.35 Mincho,Georgia,serif;margin:0 0 .8em;max-width:none;min-height:1.35em}
+.crew .told b{color:var(--hinoki);font-weight:500}
+.room{--mx:0;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:2;width:min(100%,max(calc((100svh - 52px)*2),700px));margin:0 auto;background:#a5aee6}
+.view,.bank{position:absolute;pointer-events:none;background:0 0/100% 100% no-repeat}
+.view{inset:0;background-image:url(img/crew3d/square.webp)}
+.bank{z-index:8;left:21.484%;top:83.008%;width:19.824%;height:16.992%;background-image:url(img/crew3d/bank.webp)}
+.pal{position:absolute;left:calc(var(--x)*100%);top:calc((var(--y) - var(--s))*100%);height:calc(var(--s)*100%);aspect-ratio:var(--a);margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:translateX(calc(-50% + var(--mx)*var(--z)*1px))}
+.pal:before{content:"";position:absolute;z-index:-1;left:4%;right:-8%;bottom:-4%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(52,48,120,.62),rgba(52,48,120,.3) 55%,transparent);transition:opacity .15s}
+.pal.away:before{opacity:0}
+.pal:after{content:"";position:absolute;left:50%;bottom:0;width:max(100%,48px);height:max(100%,52px);transform:translateX(-50%)}
+.pal img,.pal canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;max-width:none;transform-origin:50% 100%;pointer-events:none}
+.pal canvas{left:-25%;width:150%;height:125%}
+.pal .bite{position:absolute;left:78%;bottom:16%;width:62%;opacity:0;pointer-events:none}
+.pal:focus-visible{outline-offset:6px}
+.bub{position:absolute;z-index:30;left:0;top:0;width:max-content;max-width:min(300px,64%);text-wrap:balance;padding:11px 17px 12px;border-radius:16px;background:var(--washi);color:#2b1a12;font-size:clamp(16px,1.2vw,19px);line-height:1.35;box-shadow:0 8px 22px rgba(30,24,80,.38);pointer-events:none;opacity:0;scale:.86;transform-origin:var(--t) 100%;transition:opacity .16s,scale .2s}
+.bub.on{opacity:1;scale:1}
+.bub b{display:block;font:700 clamp(20px,1.55vw,25px)/1.2 Mincho,Georgia,serif;color:#8a4d17}
+.bub span{display:block;margin-top:3px;text-wrap:balance}.bub.name span{display:none}.bub.name{padding:7px 14px 8px}
+.bub:after{content:"";position:absolute;left:var(--t);top:100%;width:20px;height:13px;margin:-1px 0 0 -10px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(hover:hover){.pal:hover img{translate:0 -3%}.pal img{transition:translate .2s}}
+@media(max-width:700px){.room{aspect-ratio:.8;width:auto;margin:0 calc(var(--pad)*-.5)}.view{background-image:url(img/crew3d/square-tall.webp)}.bank{left:7.8125%;top:82.031%;width:38.867%;height:17.969%;background-image:url(img/crew3d/bank-tall.webp)}.pal{left:calc(var(--tx)*100%);top:calc((var(--ty) - var(--ts))*100%);height:calc(var(--ts)*100%)}}
+
+/* Woolly Hollow page and the Books shelf (Dec 27, 2026) */
+.after{margin-top:clamp(40px,5vw,80px)}
+.rack.rack{padding-top:clamp(92px,7vw,128px)}
+.rack .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
+.rack .intro h1{margin-bottom:.12em;font-size:clamp(40px,min(4.6vw,9svh),80px)}.rack .intro p{margin:0;color:var(--soft)}
+.case{--b:clamp(170px,min(25vw,41svh),460px);display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);margin-top:clamp(4px,1vw,20px)}
+.ledge{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--b)*.07);height:calc(var(--b)*1.14);padding:0 calc(var(--b)*.1) calc(var(--b)*.075);text-decoration:none;background:radial-gradient(50% 92% at 50% 100%,rgba(227,174,114,.36),transparent)}
+.ledge:before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:calc(var(--b)*.14);background:linear-gradient(#8a5528,#c98d50)}
+.ledge:after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(14px,1.5vw,26px);background:linear-gradient(#e9b981,#c1823f 30%,#8d5626);box-shadow:0 20px 16px -16px rgba(0,0,0,.7)}
+.bay:first-child .ledge:after{border-radius:0 0 0 5px}.bay:last-child .ledge:after{border-radius:0 0 5px 0}
+.ledge img{filter:drop-shadow(0 5px 5px rgba(30,12,2,.5));transition:translate .25s}
+.bk{height:var(--b);width:auto;flex:none}
+.pal2{height:calc(var(--b)*var(--t));width:auto;flex:none;margin-left:calc(var(--b)*-.02)}
+@media(hover:hover){a.ledge:hover img{translate:0 -2%}}
+.tag{padding:clamp(44px,4vw,70px) clamp(20px,3vw,56px) 0 0}
+.bay.open .tag{padding-right:0}
+.tag h2{font-size:clamp(28px,2.7vw,48px);margin-bottom:.35em}
+@media(max-width:860px){.case{margin-top:28px;--b:min(41vw,300px);grid-template-columns:minmax(0,1fr);gap:56px}.ledge{gap:calc(var(--b)*.04);padding-left:0;padding-right:0}.bay .ledge:after{border-radius:0 0 5px 5px!important}.bay.open .ledge{height:calc(var(--b)*.62)}.bay:first-child .pal2:nth-of-type(3){display:none}#hollow .stage{height:66vw}.tag{padding-right:0}}
