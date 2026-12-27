@@ -98,4 +98,7 @@ document.querySelectorAll('.vid').forEach(box=>{
     new IntersectionObserver((e,o)=>{if(!v.isConnected)return o.disconnect();if(!e[e.length-1].isIntersecting&&!document.fullscreenElement)v.pause()}).observe(box);
   });
 });
+/* About us: Max rides while he is on the screen and stops when he isn't. A visitor who asks for less motion sees only the picture. */
+const max=document.querySelector('video.max');
+if(max&&!calm)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){const p=max.play();if(p)p.catch(()=>{})}else max.pause()},{threshold:.25}).observe(max);
 })();
