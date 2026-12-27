@@ -125,3 +125,14 @@ footer p{margin:0 auto .5em}
 @media(max-height:560px){.film{min-height:0}.film .say{bottom:12px}.film .say p:first-child{font-size:24px;margin-bottom:.2em}.film .say p.sub{font-size:16px;margin-bottom:.5em}.film .btn{padding:9px 20px}.film:before{display:none}.film video,.film .still{inset:44px auto auto 50%;height:66svh;width:117.3svh;max-width:none;transform:translateX(-50%);object-fit:cover;-webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}}
 /* a shirt you can click, no label on it (review, Dec 27, 2026) */
 .tap{position:absolute;z-index:1;border-radius:10px}
+
+/* the framed TV shows real pictures from each set, with the set's name under it (review, Dec 27, 2026) */
+.tvset{--h:clamp(300px,34vw,520px);display:flex;flex-direction:column;justify-content:center;align-items:center;height:var(--h);text-decoration:none}
+.tvset .screen{position:relative;display:block;width:min(100%,calc((var(--h) - 92px)*1.718));aspect-ratio:1306/760}
+.tvset .screen img{position:absolute;left:2%;top:3.4%;width:96.1%;height:93.3%;object-fit:cover;transition:opacity .7s}
+.tvset .screen:after{content:"";position:absolute;inset:0;background:url(img/tv-frame.webp) 0 0/100% 100%}
+.tvset .line{display:block;text-align:center;margin-top:16px;transition:opacity .35s;line-height:1.35}
+.tvset .line b{display:block;font:500 clamp(23px,1.8vw,30px)/1.25 Mincho,Georgia,serif;color:var(--hinoki)}
+.tvset .line span{color:var(--soft)}
+.tvset:hover .line b{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){.tvset{height:auto}.tvset .screen{width:100%}}

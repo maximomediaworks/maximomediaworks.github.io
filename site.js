@@ -101,4 +101,26 @@ document.querySelectorAll('.vid').forEach(box=>{
 /* About us: Max rides while he is on the screen and stops when he isn't. A visitor who asks for less motion sees only the picture. */
 const max=document.querySelector('video.max');
 if(max&&!calm)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){const p=max.play();if(p)p.catch(()=>{})}else max.pause()},{threshold:.25}).observe(max);
+/* Shop: the framed TV shows three real pictures from each set, then the next set, while it is on the screen. The pictures hold still; only the fade between them moves.
+   The name, the line and the Etsy link always match the picture. It waits while the mouse or the keyboard is on it. Less motion asked for: no fade. */
+const tv=document.querySelector('.tvset');
+if(tv){
+  const sets=JSON.parse(tv.dataset.sets), list=sets.flatMap(s=>s.pics.map(p=>({s,p}))), box=tv.querySelector('.screen'), line=tv.querySelector('.line'), name=line.querySelector('b'), words=line.querySelector('span');
+  let k=0, on=false, hold=false, busy=false, t=0;
+  const load=i=>{const m=new Image(1280,720); m.src=list[i].p[0]; m.alt=list[i].p[1]+', on a framed TV'; return m.decode().then(()=>m)};
+  const wait=()=>{clearTimeout(t); if(on&&!hold&&!document.hidden)t=setTimeout(step,3200)};
+  const step=async()=>{
+    if(busy)return; busy=true; const n=(k+1)%list.length, was=box.querySelector('img:last-of-type');
+    try{
+      const m=await load(n); if(!on||hold){busy=false;return}
+      const {s}=list[n], fresh=s!==list[k].s; k=n; m.style.opacity=0; box.append(m); m.offsetWidth; m.style.opacity=1; tv.href=s.href;
+      if(fresh){line.style.opacity=0;setTimeout(()=>{name.textContent=s.name;words.textContent=s.line;line.style.opacity=1},350)}
+      setTimeout(()=>{was.remove();busy=false},800);
+    }catch(e){busy=false}
+    wait();
+  };
+  new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;wait()},{threshold:.5}).observe(box);
+  for(const [a,b] of [['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])tv.addEventListener(a,e=>{hold=!!b&&(a==='focus'?tv.matches(':focus-visible'):e.pointerType==='mouse');wait()});
+  document.addEventListener('visibilitychange',wait);
+}
 })();
