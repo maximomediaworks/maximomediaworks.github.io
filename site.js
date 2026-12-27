@@ -8,7 +8,7 @@ const bar=()=>top.classList.toggle('solid',scrollY>(film?innerHeight*.6:20)); ad
 if(film){
   const v=film.querySelector('video'), done=()=>film.classList.add('done');
   if(calm){v.remove();done()}
-  else{v.addEventListener('ended',done);v.addEventListener('error',done);const p=v.play();if(p)p.catch(done);setTimeout(done,16000);addEventListener('scroll',()=>scrollY>80&&done(),{passive:true})}
+  else{v.addEventListener('ended',done);const at=+v.dataset.words||1e9;v.addEventListener('timeupdate',()=>v.currentTime>=at&&done());v.addEventListener('error',done);const p=v.play();if(p)p.catch(done);setTimeout(done,9000);addEventListener('scroll',()=>scrollY>80&&done(),{passive:true})}
 }
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)), rgba=(h,a)=>`rgba(${hex(h)},${a})`;
@@ -79,4 +79,20 @@ const all=[...document.querySelectorAll('.scene')].map(e=>new Scene(e)); let run
 function tick(t){const a=all.filter(s=>s.on); if(!a.length||document.hidden){run=false;return} a.forEach(s=>s.draw(t)); requestAnimationFrame(tick)}
 function kick(){if(run||calm)return;run=true;requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',kick);
+
+/* Watch: a click plays the video where it is, with sound; one at a time; the cover comes back at the end. Nothing loads before the click. */
+let now=null;
+const shut=()=>{if(!now)return;const {v,b}=now;now=null;v.pause();v.removeAttribute('src');v.load();v.remove();b.hidden=false};
+document.querySelectorAll('.vid').forEach(box=>{
+  const b=box.querySelector('button');
+  b.addEventListener('click',()=>{
+    shut();
+    const v=document.createElement('video'); v.src=box.dataset.v; v.controls=true; v.playsInline=true; v.preload='auto'; v.poster=b.querySelector('img').src;
+    v.setAttribute('controlslist','nodownload'); v.setAttribute('aria-label',b.getAttribute('aria-label').slice(5));
+    v.addEventListener('ended',()=>{if(now&&now.v===v){if(document.fullscreenElement)document.exitFullscreen();shut();b.focus({preventScroll:true})}});
+    v.addEventListener('error',()=>{if(now&&now.v===v)shut()});
+    now={v,b}; b.hidden=true; box.append(v); v.focus({preventScroll:true}); const p=v.play(); if(p)p.catch(()=>{});
+    new IntersectionObserver((e,o)=>{if(!v.isConnected)return o.disconnect();if(!e[e.length-1].isIntersecting&&!document.fullscreenElement)v.pause()}).observe(box);
+  });
+});
 })();
