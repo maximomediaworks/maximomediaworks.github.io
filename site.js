@@ -123,4 +123,30 @@ if(tv){
   for(const [a,b] of [['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])tv.addEventListener(a,e=>{hold=!!b&&(a==='focus'?tv.matches(':focus-visible'):e.pointerType==='mouse');wait()});
   document.addEventListener('visibilitychange',wait);
 }
+/* Books: the page colors itself as you scroll, and goes back to plain lines when you scroll up. color-map.webp says when each dot gets its color (red x 16 + green / 16, out of 4000).
+   Less motion asked for: the page rests half colored. */
+const tint=document.querySelector('.tint');
+if(tint){
+  const cv=tint.querySelector('canvas'), g=cv.getContext('2d',{willReadFrequently:true}), N=1000; let out=null,A,B,T,at=-1,run2=false;
+  if(calm)tint.classList.add('calm');
+  const goal=()=>{if(calm)return .62; const r=tint.getBoundingClientRect(), go=r.height-innerHeight; return clamp((-r.top/go-.03)/.87)};
+  const paint=p=>{
+    const q=p*4040, d=out.data;
+    for(let i=0,k=0;k<T.length;i+=4,k++){
+      let a=(q-T[k])/16; a=a<=0?0:a>=1?1:a;
+      d[i]=A[i]+(B[i]-A[i])*a; d[i+1]=A[i+1]+(B[i+1]-A[i+1])*a; d[i+2]=A[i+2]+(B[i+2]-A[i+2])*a;
+    }
+    g.putImageData(out,0,0); tint.classList.toggle('done',p>.985);
+  };
+  const frame=()=>{
+    const p=goal(); if(at<0||calm)at=p; else at+=(p-at)*.22; if(Math.abs(p-at)<.0006)at=p;
+    paint(at); if(at!==p)requestAnimationFrame(frame); else run2=false;
+  };
+  const wake=()=>{if(out&&!run2&&(goal()!==at)){run2=true;requestAnimationFrame(frame)}};
+  const get=async f=>{const m=new Image(); m.src='img/'+f; await m.decode(); g.drawImage(m,0,0,N,N); const d=g.getImageData(0,0,N,N); g.clearRect(0,0,N,N); return d};
+  new IntersectionObserver(async(e,o)=>{
+    if(!e.some(x=>x.isIntersecting))return; o.disconnect();
+    try{const l=await get('color-lines.webp'), c=await get('color-done.webp'), m=(await get('color-map.webp')).data; A=l.data; B=c.data; T=new Uint16Array(N*N); for(let k=0;k<T.length;k++)T[k]=m[4*k]*16+(m[4*k+1]>>4); out=l; A=new Uint8ClampedArray(A); addEventListener('scroll',wake,{passive:true}); addEventListener('resize',wake); wake()}catch(x){tint.classList.add('calm')}
+  },{rootMargin:'100% 0px'}).observe(tint);
+}
 })();
