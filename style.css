@@ -123,3 +123,5 @@ footer p{margin:0 auto .5em}
  .film .say p:first-child{font-size:clamp(27px,8vw,44px)}
 }
 @media(max-height:560px){.film{min-height:0}.film .say{bottom:12px}.film .say p:first-child{font-size:24px;margin-bottom:.2em}.film .say p.sub{font-size:16px;margin-bottom:.5em}.film .btn{padding:9px 20px}.film:before{display:none}.film video,.film .still{inset:44px auto auto 50%;height:66svh;width:117.3svh;max-width:none;transform:translateX(-50%);object-fit:cover;-webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}}
+/* a shirt you can click, no label on it (review, Dec 27, 2026) */
+.tap{position:absolute;z-index:1;border-radius:10px}

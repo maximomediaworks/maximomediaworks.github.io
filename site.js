@@ -19,6 +19,8 @@ class Scene{
     this.el=el; this.c=el.querySelector('canvas'); this.g=this.c.getContext('2d'); this.stage=el.querySelector('.stage');
     const s=JSON.parse(this.c.dataset.scene); this.glow=s.glow; this.dust=s.dust; this.items=s.items.map(i=>({...i,img:Object.assign(new Image(),{src:i.src,onload:()=>{this.last=-1;this.draw(performance.now())}})}));
     this.off=document.createElement('canvas'); this.o=this.off.getContext('2d'); this.last=-1; this.on=false;
+    /* a piece with an href is a link: a clear button sits over it and moves with it */
+    for(const it of this.items)if(it.href){const a=it.a=document.createElement('a');a.className='tap';a.href=it.href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',it.say);el.append(a);}
     let r=7; const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
     this.bits=Array.from({length:70},()=>[rnd(),rnd(),rnd(),rnd()]);
     new ResizeObserver(()=>this.size()).observe(el); this.size();
@@ -45,6 +47,7 @@ class Scene{
       const cap=this.sw*(it.w||.6); if(w>cap){h*=cap/w;w=cap}
       const x=this.sx+this.sw*it.x-w/2, y=this.hz-(h+(it.up||0)*this.sh)*k;
       if(it.halo){const gr=o.createRadialGradient(x+w/2,y+h*.45,0,x+w/2,y+h*.45,h*.75);gr.addColorStop(0,rgba(this.glow,.34*k));gr.addColorStop(1,rgba(this.glow,0));o.fillStyle=gr;o.fillRect(x-h,y-h*.5,w+2*h,h*2)}
+      if(it.a)it.a.style.cssText=`left:${x+w*.17}px;top:${y}px;width:${w*.66}px;height:${Math.max(0,this.hz-y)}px`;
       o.drawImage(im,x,y,w,h);
     }
   }
