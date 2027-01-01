@@ -198,3 +198,7 @@ footer p{margin:0 auto .5em}
 .bay.open .tag{padding-right:0}
 .tag h2{font-size:clamp(28px,2.7vw,48px);margin-bottom:.35em}
 @media(max-width:860px){.case{margin-top:28px;--b:min(41vw,300px);grid-template-columns:minmax(0,1fr);gap:56px}.ledge{gap:calc(var(--b)*.04);padding-left:0;padding-right:0}.bay .ledge:after{border-radius:0 0 5px 5px!important}.bay.open .ledge{height:calc(var(--b)*.62)}.bay:first-child .pal2:nth-of-type(3){display:none}#hollow .stage{height:66vw}.tag{padding-right:0}}
+/* Three books on the shelf (Jan 1, 2027): the new one stands in the middle, a step in front */
+.case{--b:clamp(150px,min(20vw,41svh),400px);grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.bk.mid{z-index:1;margin:0 calc(var(--b)*-.15)}
+@media(max-width:860px){.case{--b:min(30.5vw,250px);grid-template-columns:minmax(0,1fr)}.bay:first-child .pal2:nth-of-type(3){display:block}.bay:first-child .pal2:nth-of-type(4){display:none}}
