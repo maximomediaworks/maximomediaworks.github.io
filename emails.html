@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your emails | Maximo Media Works</title>
+<meta name="description" content="Stop one of our emails, or all of them.">
+<link rel="canonical" href="https://maximomediaworks.com/emails.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://maximomediaworks.com/emails.html">
+<meta property="og:title" content="Your emails | Maximo Media Works"><meta property="og:description" content="Stop one of our emails, or all of them.">
+<meta property="og:image" content="https://maximomediaworks.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050b13">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css?v=cb4b3eec">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="home" href="index.html" aria-label="Maximo, front page"><img src="img/seal.webp" alt=""></a><nav aria-label="Main" style="display:contents"><a class="n" href="shop.html">Shop</a><a class="n" href="books.html">Books</a><a class="n" href="forgotten-keys.html"><span class="x">The Forgotten </span>Keys</a><a class="n" href="watch.html">Watch</a><a class="n" href="about.html">About<span class="x"> us</span></a><a class="n" href="follow.html">Follow<span class="x"> us</span></a></nav></header>
+<main id="main">
+<section class="band water full mail" id="emails">
+<style>
+.mail form,.mail .done{max-width:760px}
+.mail p{text-wrap:balance}.mail input[type=checkbox]{color-scheme:dark}
+.mail h1:focus,.mail .done:focus{outline:none}
+.mail fieldset{border:0;padding:0;margin:1.6em 0 0}
+.mail legend{padding:0;font-weight:700;margin-bottom:.7em}
+.pick{display:grid;grid-template-columns:34px 1fr;gap:4px 20px;align-items:center;padding:20px 4px;border-top:1px solid var(--line);cursor:pointer}
+.pick:last-of-type{border-bottom:1px solid var(--line)}
+.pick input{width:30px;height:30px;margin:0;accent-color:var(--hinoki);grid-row:1/3;cursor:pointer}
+.pick b{font:500 clamp(24px,2vw,32px)/1.2 Mincho,Georgia,serif}
+.pick span{color:var(--soft);grid-column:2}
+.pick:hover b,.pick:has(:checked) b{color:var(--hinoki)}
+.box{display:block;margin:2em 0 1.4em;font-weight:700}
+.box input{display:block;width:100%;max-width:520px;margin-top:.5em;font:400 20px/1.3 Zen,"Segoe UI",sans-serif;padding:15px 18px;border-radius:10px;border:2px solid var(--hinoki);background:rgba(5,11,19,.6);color:var(--washi)}
+.mail button{border:0;font:700 20px/1.3 Zen,"Segoe UI",sans-serif;cursor:pointer}
+.err{color:#ffb59e;font-weight:700;min-height:1.6em;margin:.9em 0 0}
+.mail [hidden]{display:none}
+</style>
+<div id="ask"><h1>Your emails</h1><p>Stop one, or stop them all. Anything you leave unchecked stays just the way it is.</p>
+<form id="leave" novalidate>
+<fieldset><legend>Stop sending me</legend>
+<label class="pick"><input type="checkbox" name="b" value="keys" data-n="The Forgotten Keys"><b>The Forgotten Keys</b><span>Workbooks from classic books</span></label>
+<label class="pick"><input type="checkbox" name="b" value="books" data-n="Maximo Originals"><b>Maximo Originals</b><span>Coloring books and Woolly Hollow</span></label>
+<label class="pick"><input type="checkbox" name="b" value="shop" data-n="Go Maximo"><b>Go Maximo</b><span>Shirts and TV art</span></label>
+<label class="pick"><input type="checkbox" name="b" value="app" data-n="the affirmation app"><b>The affirmation app</b><span>News about the app</span></label>
+<label class="pick"><input type="checkbox" id="all"><b>All of them</b><span>No more emails from any of us</span></label>
+</fieldset>
+<label class="box">The email address we write to<input type="email" id="em" autocomplete="email" required></label>
+<button class="btn">Stop these emails</button><p class="err" role="alert"></p>
+</form></div>
+<div class="done" id="ok" hidden tabindex="-1"><h1>Done.</h1><p id="said"></p><p class="note">Thanks for having us in your inbox.</p></div>
+<script>
+(function(){var f=document.getElementById('leave'),all=document.getElementById('all'),bs=[].slice.call(f.querySelectorAll('[name=b]')),err=f.querySelector('.err'),em=document.getElementById('em');
+var from=new URLSearchParams(location.search).get('from');bs.forEach(function(b){if(b.value===from)b.checked=true});
+all.onchange=function(){bs.forEach(function(b){b.checked=all.checked})};
+bs.forEach(function(b){b.onchange=function(){all.checked=bs.every(function(x){return x.checked})}});
+f.onsubmit=function(e){e.preventDefault();var p=bs.filter(function(b){return b.checked});
+if(!p.length){err.textContent='Check at least one to stop.';return}
+if(!em.value.trim()||!em.checkValidity()){err.textContent='Please type the email address we write to.';em.focus();return}
+var bt=f.querySelector('button');bt.disabled=true;bt.textContent='One moment...';err.textContent='';
+/* one Sender form for each brand; each one drops the address into that brand's LEAVE group (tl-265) */
+var ID={keys:'b660ln',books:'e982ox',shop:'e0g9Nv',app:'eg5kjY'};
+Promise.all(p.map(function(b){return fetch('https://stats.sender.net/forms/'+ID[b.value]+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em.value.trim()})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0})})})).then(function(){
+var n=p.map(function(b){return b.dataset.n}),w=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];
+document.getElementById('said').textContent=p.length===bs.length?"You won't get any more emails from us.":"You won't get any more emails from "+w+". Anything else you signed up for still comes.";
+document.getElementById('ask').hidden=true;var o=document.getElementById('ok');o.hidden=false;o.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}).catch(function(){bt.disabled=false;bt.textContent='Stop these emails';err.textContent="That didn't go through. Please try again, or write to maximo@maximomediaworks.com and we'll take you off."})}})();
+</script></section>
+
+</main>
+<footer><img src="img/wordmark.webp" alt="Maximo" width="1100" height="311"><p><a href="mailto:maximo@maximomediaworks.com">maximo@maximomediaworks.com</a></p><p>&copy; <span class="year">2026</span> Maximo Media LLC</p></footer>
+<script src="site.js?v=3a85f8a5"></script>
+</body>
+</html>
